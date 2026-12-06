@@ -1,6 +1,6 @@
-import { loadTables } from "./csv.js";
-import { formatMoney, formatPoints } from "./money.js";
-import { moneyOf, scoreAll, standings, suggestSettle } from "./reports.js";
+import { loadTables } from "./csv.js?v=20261206";
+import { formatMoney, formatPoints } from "./money.js?v=20261206";
+import { moneyOf, scoreAll, standings, suggestSettle } from "./reports.js?v=20261206";
 
 const COLORS = {
   Aaron: "#2f6fed",

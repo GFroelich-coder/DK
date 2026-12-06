@@ -52,7 +52,7 @@ export async function loadTables(base = "data") {
   const names = ["leagues", "players", "seasons", "contests", "results"];
   const tables = {};
   for (const name of names) {
-    const response = await fetch(`${base}/${name}.csv`);
+    const response = await fetch(`${base}/${name}.csv?v=${Date.now()}`, { cache: "no-store" });
     if (!response.ok) throw new Error(`Could not load ${name}.csv`);
     tables[name] = parseCsv(await response.text());
   }

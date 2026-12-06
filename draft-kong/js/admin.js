@@ -1,7 +1,7 @@
-import { loadTables, stringifyCsv } from "./csv.js";
-import { clearGithubToken, commitFile, githubConfig, saveGithubConfig } from "./github.js";
-import { centsToInput, describeSchedule, toCents } from "./money.js";
-import { wagerFor } from "./reports.js";
+import { loadTables, stringifyCsv } from "./csv.js?v=20261206";
+import { clearGithubToken, commitFile, githubConfig, saveGithubConfig } from "./github.js?v=20261206";
+import { centsToInput, describeSchedule, toCents } from "./money.js?v=20261206";
+import { wagerFor } from "./reports.js?v=20261206";
 
 const HEADERS = {
   leagues: ["league_id", "name", "wager", "active"],
@@ -379,9 +379,12 @@ async function saveContest(form) {
     state.saving = false;
     render();
     setMessage(
-      "Saved to GitHub. The public site updates when Pages finishes rebuilding, usually within a minute.",
+      "Saved to GitHub. Reports update in about 1 minute while Pages redeploys.",
       false,
-      commits.filter((commit) => commit.url).map((commit) => ({ url: commit.url, label: `View ${commit.name}.csv commit` })),
+      [
+        { url: "./", label: "Open the reports" },
+        ...commits.filter((commit) => commit.url).map((commit) => ({ url: commit.url, label: `View ${commit.name}.csv commit` })),
+      ],
     );
   } catch (error) {
     state.tables = snapshot;
