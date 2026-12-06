@@ -1,6 +1,6 @@
 # DK
 
-DraftKings tools from [G-Fro Analytics](https://gfroanalytics.com), published with GitHub Pages from the `main` branch at [dk.gfroanalytics.com](https://dk.gfroanalytics.com).
+DraftKong tools from [G-Fro Analytics](https://gfroanalytics.com), published with GitHub Pages from the `main` branch at [dk.gfroanalytics.com](https://dk.gfroanalytics.com).
 
 The site is static HTML, CSS, and JavaScript. There is no build step. Draft Kong reads CSV files in the browser.
 
