@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Draft Kong admin · DK</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#071910">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <a class="skip-link" href="#editor">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="./">DK</a>
+    <div><strong>Draft Kong admin</strong></div>
+  </header>
+  <main>
+    <section class="panel">
+      <h2>GitHub token</h2>
+      <div class="body stack">
+        <p class="note">This page is not linked from the public reports. Create a fine-grained personal access token at GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens. Limit it to the DK repository only, and give Contents read and write permission. Paste it here. It is stored only in this browser's localStorage.</p>
+        <form id="github-config" class="stack">
+          <label>Token <input class="field" id="token" name="token" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+          <div class="row">
+            <label>Owner <input class="field" name="owner" value="GFroelich-coder"></label>
+            <label>Repository <input class="field" name="repo" value="DK"></label>
+            <label>Branch <input class="field" name="branch" value="main"></label>
+          </div>
+          <div class="row">
+            <button class="btn gold" type="submit">Save token in this browser</button>
+            <button class="btn" id="clear-token" type="button">Clear token</button>
+          </div>
+          <p id="token-state" class="note"></p>
+        </form>
+      </div>
+    </section>
+    <p id="status" class="banner" hidden></p>
+    <div id="editor"><p class="banner">Loading the CSV files…</p></div>
+  </main>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

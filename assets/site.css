@@ -1,0 +1,119 @@
+:root {
+  --bg: #071910;
+  --bg-raised: #12382c;
+  --text: #f6e7b0;
+  --muted: #d9c48a;
+  --line: rgba(240, 197, 58, 0.28);
+  --ice: #f0c53a;
+  --focus: #ffe14a;
+  --focus-ink: #1a1604;
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  --display: "Unbounded", "Avenir Next", "Trebuchet MS", sans-serif;
+  --body: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+  --measure: 68ch;
+  --page: 1120px;
+  --pad: clamp(18px, 4vw, 32px);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(900px 420px at 85% -10%, rgba(240, 197, 58, 0.12), transparent 55%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+main { flex: 1; }
+
+h1, h2, h3, p { margin-top: 0; }
+
+h1, h2, h3 {
+  font-family: var(--display);
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+a { color: var(--ice); }
+a:hover { color: #fff4c4; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -48px;
+  z-index: 20;
+  background: var(--focus);
+  color: var(--focus-ink);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+
+.skip-link:focus { top: 16px; }
+
+.site-header,
+.site-footer {
+  width: min(var(--page), calc(100% - var(--pad) * 2));
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+  min-height: 44px;
+}
+
+.brand-mark { width: 28px; height: 28px; }
+
+.site-footer {
+  padding: 28px 0 36px;
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.site-footer p { margin: 0 0 6px; }
+.site-footer a { font-weight: 700; }
+
+.kicker {
+  margin: 0 0 10px;
+  color: var(--ice);
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

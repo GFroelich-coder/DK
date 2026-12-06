@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Draft Kong · DK</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#071910">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="../">DK</a>
+    <div>
+      <strong>Draft Kong</strong>
+    </div>
+  </header>
+  <nav class="views" aria-label="Reports">
+    <a href="#standings" data-view="standings">Standings</a>
+    <a href="#unsettled" data-view="unsettled">Unsettled</a>
+    <a href="#head-to-head" data-view="head-to-head">Head-to-head</a>
+    <a href="#all-time" data-view="all-time">All-time</a>
+  </nav>
+  <main>
+    <div id="filters"></div>
+    <div id="app"><p class="banner">Loading scores…</p></div>
+  </main>
+  <footer class="foot"><a href="../">DK home</a> · G-Fro Analytics</footer>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
