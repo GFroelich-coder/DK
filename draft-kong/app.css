@@ -129,8 +129,16 @@ td.worst { background: #d3272e !important; color: white; font-weight: 800; }
 .tab.on, .chip.on { background: var(--gold); color: var(--ink); }
 .chip { background: var(--pine); color: var(--gold); border: 2px solid #245544; }
 
-.btn { background: var(--pine); color: var(--gold); }
-.btn.gold { background: var(--gold); color: var(--ink); }
+.btn { background: var(--pine); color: var(--gold); border: 2px solid #14382c; }
+.btn.gold { background: var(--gold); color: var(--ink); border: 2px solid var(--ink); }
+.body .btn.gold {
+  background: #fff8e0;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 0 2px 0 var(--ink);
+}
+.btn:disabled { opacity: 0.65; cursor: wait; }
+.btn.tiny { min-height: 40px; padding: 4px 10px; }
 
 .field {
   display: block;
@@ -166,3 +174,41 @@ td.worst { background: #d3272e !important; color: white; font-weight: 800; }
 .plain li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border-top: 1px solid rgba(28, 20, 8, .15); }
 fieldset { border: 1px solid rgba(28, 20, 8, .25); border-radius: 10px; display: grid; gap: 8px; }
 .check { display: flex; gap: 8px; align-items: center; min-height: 44px; font-weight: 700; }
+
+.week-rows { display: grid; gap: 0; }
+.week-row {
+  display: grid;
+  grid-template-columns: minmax(4.75rem, 6.5rem) minmax(9rem, 1.5fr) minmax(6rem, 0.9fr) auto auto;
+  gap: 8px 10px;
+  align-items: end;
+  padding: 10px 0;
+  border-top: 1px solid rgba(28, 20, 8, .18);
+}
+.week-row .field { min-width: 0; }
+.week-row .more {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+}
+.week-row .more[hidden] { display: none; }
+.form-status {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #fff8e0;
+  color: var(--ink);
+  font-weight: 800;
+  border: 2px solid var(--ink);
+}
+.form-status.bad {
+  background: #6d2218;
+  color: #fff;
+  border-color: #3a0d08;
+}
+.form-status a { color: inherit; }
+@media (max-width: 720px) {
+  .week-row { grid-template-columns: 1fr 1fr; }
+  .week-row .player-field { grid-column: 1 / -1; }
+}

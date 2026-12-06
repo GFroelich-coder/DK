@@ -26,7 +26,7 @@ export function clearGithubToken() {
 export async function commitFile(path, text, message) {
   const config = githubConfig();
   if (!config.token) {
-    throw new Error("Paste a GitHub token before saving. It stays in this browser only.");
+    throw new Error("No GitHub token saved: paste it in Settings above");
   }
   const url = `https://api.github.com/repos/${encodeURIComponent(config.owner)}/${encodeURIComponent(config.repo)}/contents/${path.split("/").map(encodeURIComponent).join("/")}`;
   const headers = {
@@ -38,12 +38,11 @@ export async function commitFile(path, text, message) {
   const current = await fetch(`${url}?ref=${encodeURIComponent(config.branch)}`, { headers });
   let sha;
   if (current.status === 200) sha = (await current.json()).sha;
-  else if (current.status === 401) throw new Error("GitHub rejected that token. It needs Contents read and write on this one repository.");
   else if (current.status === 404) {
     const body = await current.json().catch(() => ({}));
-    if (body.message && /branch/i.test(body.message)) throw new Error(`Branch ${config.branch} was not found.`);
-  } else if (!current.ok && current.status !== 404) {
-    throw new Error(await friendly(current));
+    if (body.message && /branch/i.test(body.message)) throw new Error(`GitHub said 404: ${body.message}`);
+  } else if (!current.ok) {
+    throw new Error(await githubFailure(current));
   }
   const response = await fetch(url, {
     method: "PUT",
@@ -55,20 +54,21 @@ export async function commitFile(path, text, message) {
       sha,
     }),
   });
-  if (response.status === 409) {
-    throw new Error("GitHub has a newer copy of that file. Reload this page, then make the edit again.");
-  }
-  if (response.status === 401 || response.status === 403) {
-    throw new Error("GitHub rejected that token. Create a fine-grained token with Contents read and write on this repo only.");
-  }
-  if (!response.ok) throw new Error(await friendly(response));
+  if (!response.ok) throw new Error(await githubFailure(response));
   return response.json();
 }
 
-async function friendly(response) {
+async function githubFailure(response) {
   const body = await response.json().catch(() => ({}));
-  if (response.status === 404) return "That repository or file was not found. Check the owner, repository, and branch.";
-  return body.message || `GitHub returned ${response.status}.`;
+  const detail = typeof body.message === "string" && body.message.trim() ? body.message.trim() : githubFallback(response.status);
+  return `GitHub said ${response.status}: ${detail}`;
+}
+
+function githubFallback(status) {
+  if (status === 401 || status === 403) return "GitHub rejected that token. It needs Contents read and write on this repository.";
+  if (status === 409) return "GitHub has a newer copy of that file. Reload this page, then make the edit again.";
+  if (status === 404) return "That repository or file was not found. Check the owner, repository, and branch.";
+  return "The request failed.";
 }
 
 function encodeBase64(text) {
