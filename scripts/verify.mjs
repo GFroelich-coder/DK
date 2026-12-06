@@ -13,8 +13,8 @@ const check = (label, actual, expected) => {
   if (JSON.stringify(actual) !== JSON.stringify(expected)) failures.push(`${label}: expected ${JSON.stringify(expected)} got ${JSON.stringify(actual)}`);
 };
 
-check("contests", tables.contests.length, 203);
-check("results", tables.results.length, 871);
+check("contests", tables.contests.length, 204);
+check("results", tables.results.length, 877);
 check("players", tables.players.length, 6);
 check("league wager", tables.leagues[0].wager, "5.00");
 check("every season wager", tables.seasons.every((season) => season.wager === "5.00"), true);
@@ -35,7 +35,7 @@ const expected = {
   2023: { Nate: 55, "Brian F": 40, "Gregg F": 20, Pat: 0, Aaron: 0, Adam: -115 },
   2024: { Nate: 55, Adam: 20, Pat: 5, "Brian F": 5, Aaron: -15, "Gregg F": -70 },
   2025: { "Brian F": 65, Adam: 50, Pat: 30, Aaron: 30, "Gregg F": -60, Nate: -115 },
-  2026: { Adam: 35, Nate: 15, Aaron: 10, "Gregg F": -5, Pat: -5, "Brian F": -50 },
+  2026: { Aaron: 35, Adam: 30, Nate: 5, "Gregg F": -5, Pat: -10, "Brian F": -55 },
 };
 
 for (const [year, want] of Object.entries(expected)) {
@@ -50,7 +50,7 @@ for (const [year, want] of Object.entries(expected)) {
 const overrides = tables.results.filter((row) => row.payout_override !== "").length;
 check("overrides", overrides, 0);
 const unsettled = tables.contests.filter((row) => row.season === "2026" && row.settled !== "1").map((row) => Number(row.week));
-check("2026 unsettled weeks", unsettled, [11]);
+check("2026 unsettled weeks", unsettled, [11, 12]);
 
 if (failures.length) {
   console.error(failures.join("\n"));
