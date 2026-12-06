@@ -1,7 +1,7 @@
-import { loadTables, stringifyCsv } from "./csv.js?v=20261206";
-import { clearGithubToken, commitFile, githubConfig, saveGithubConfig } from "./github.js?v=20261206";
-import { centsToInput, describeSchedule, toCents } from "./money.js?v=20261206";
-import { wagerFor } from "./reports.js?v=20261206";
+import { loadTables, stringifyCsv } from "./csv.js?v=20261206b";
+import { clearGithubToken, commitFile, githubConfig, saveGithubConfig } from "./github.js?v=20261206b";
+import { centsToInput, describeSchedule, toCents } from "./money.js?v=20261206b";
+import { wagerFor } from "./reports.js?v=20261206b";
 
 const HEADERS = {
   leagues: ["league_id", "name", "wager", "active"],

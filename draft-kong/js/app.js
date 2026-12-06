@@ -1,6 +1,6 @@
-import { loadTables } from "./csv.js?v=20261206";
-import { formatMoney, formatPoints } from "./money.js?v=20261206";
-import { moneyOf, scoreAll, standings, suggestSettle } from "./reports.js?v=20261206";
+import { loadTables } from "./csv.js?v=20261206b";
+import { formatMoney, formatPoints } from "./money.js?v=20261206b";
+import { moneyOf, scoreAll, standings, suggestSettle } from "./reports.js?v=20261206b";
 
 const COLORS = {
   Aaron: "#2f6fed",
@@ -227,11 +227,12 @@ function unsettledHtml(rows) {
     ...player,
     cents: open.filter((row) => row.playerId === player.playerId).reduce((sum, row) => sum + (row.payoutCents ?? 0), 0),
   }));
-  const body = balances.map((player) => `<tr><td>${esc(player.name)}</td>${weeks.map((week) => {
+  const payments = valued ? suggestSettle(balances.map((player) => ({ name: player.name, cents: player.cents }))) : [];
+  const ranked = [...balances].sort((a, b) => b.cents - a.cents || a.name.localeCompare(b.name));
+  const body = ranked.map((player) => `<tr><td>${esc(player.name)}</td>${weeks.map((week) => {
     const cell = open.find((row) => row.contestId === week.contestId && row.playerId === player.playerId);
     return `<td>${cell && cell.valued ? formatMoney(cell.payoutCents) : cell ? "—" : "—"}</td>`;
   }).join("")}<td>${valued ? formatMoney(player.cents) : "—"}</td></tr>`).join("");
-  const payments = valued ? suggestSettle(balances.map((player) => ({ name: player.name, cents: player.cents }))) : [];
   return `
     <section class="panel"><h2>Unsettled balances</h2><div class="body"><div class="table-wrap"><table class="report"><thead><tr><th>Player</th>${weeks.map((week) => `<th>W${week.week}<span class="wk">${dateLabel(week.date)}</span></th>`).join("")}<th>Total</th></tr></thead><tbody>${body}</tbody></table></div></div></section>
     <section class="panel"><h2>Suggested settle-up</h2><div class="body"><div class="note">${valued ? payments.length ? payments.map((payment) => `<p>${esc(payment.from)} pays ${esc(payment.to)} ${formatMoney(payment.cents)}</p>`).join("") : "<p>Nobody owes anything for these unsettled weeks.</p>" : "<p>Set the season wager before a settle-up can be suggested.</p>"}</div></div></section>
