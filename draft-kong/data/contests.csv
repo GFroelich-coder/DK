@@ -205,4 +205,4 @@ contest_id,league_id,season,week,date,settled,notes
 204,1,2026,12,2026-11-29,1,This one is correct #12
 205,1,2026,13,2026-12-06,1,2026 - 13
 206,1,2026,14,2026-12-13,1,This one is right 14
-207,1,2026,15,2026-12-20,0,This one is correct #15
+207,1,2026,15,2026-12-20,1,This one is correct #15
