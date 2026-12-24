@@ -19,7 +19,7 @@
     <section class="panel">
       <h2>GitHub token</h2>
       <div class="body stack">
-        <p class="note">This page is not linked from the public reports. Create a fine-grained personal access token at GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens. Limit it to the DK repository only, and give Contents read and write permission. Paste it here. It is stored only in this browser's localStorage.</p>
+        <p class="note">This page is not linked from the public reports. Create a fine-grained personal access token at GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens. Limit it to the DK repository only, and give Contents read and write permission. Paste it here. It is stored only in this browser's sessionStorage and is cleared when the browser closes. Owner, repository, and branch stay in localStorage.</p>
         <form id="github-config" class="stack">
           <label>Token <input class="field" id="token" name="token" type="password" autocomplete="off" placeholder="github_pat_…"></label>
           <div class="row">
@@ -38,6 +38,6 @@
     <p id="status" class="banner" hidden></p>
     <div id="editor"><p class="banner">Loading the CSV files…</p></div>
   </main>
-  <script type="module" src="js/admin.js?v=20261206b"></script>
+  <script type="module" src="js/admin.js?v=20261224a"></script>
 </body>
 </html>

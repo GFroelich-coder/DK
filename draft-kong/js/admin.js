@@ -1,5 +1,5 @@
 import { loadTables, stringifyCsv } from "./csv.js?v=20261206b";
-import { clearGithubToken, commitFile, githubConfig, saveGithubConfig } from "./github.js?v=20261206b";
+import { clearGithubToken, commitFile, githubConfig, saveGithubConfig } from "./github.js?v=20261224a";
 import { centsToInput, describeSchedule, toCents } from "./money.js?v=20261206b";
 import { wagerFor } from "./reports.js?v=20261206b";
 
@@ -116,9 +116,9 @@ function render() {
   const players = leaguePlayers();
   const seasons = state.tables.seasons.filter((season) => season.league_id === state.leagueId).sort((a, b) => Number(b.season) - Number(a.season));
   root.innerHTML = `
-    <div class="chips">${state.tables.leagues.map((item) => `<button class="chip ${item.league_id === state.leagueId ? "on" : ""}" type="button" data-action="league" data-id="${item.league_id}">${esc(item.name)}</button>`).join("")}</div>
+    <div class="chips">${state.tables.leagues.map((item) => `<button class="chip ${item.league_id === state.leagueId ? "on" : ""}" type="button" data-action="league" data-id="${esc(item.league_id)}">${esc(item.name)}</button>`).join("")}</div>
     <section class="panel"><h2>Leagues</h2><div class="body">
-      <ul class="plain">${state.tables.leagues.map((item) => `<li><strong>${esc(item.name)}</strong> · wager ${esc(item.wager)} · ${item.active === "1" ? "active" : "archived"} <button class="btn" type="button" data-action="league-active" data-id="${item.league_id}">${item.active === "1" ? "Archive league" : "Reactivate league"}</button></li>`).join("")}</ul>
+      <ul class="plain">${state.tables.leagues.map((item) => `<li><strong>${esc(item.name)}</strong> · wager ${esc(item.wager)} · ${item.active === "1" ? "active" : "archived"} <button class="btn" type="button" data-action="league-active" data-id="${esc(item.league_id)}">${item.active === "1" ? "Archive league" : "Reactivate league"}</button></li>`).join("")}</ul>
       <form class="row" onsubmit="return false">
         <label>New league <input class="field" id="new-league-name" required></label>
         <button class="btn" type="button" data-action="add-league">Create</button>
@@ -126,10 +126,10 @@ function render() {
     </div></section>
     <section class="panel"><h2>Wager for ${esc(league?.name || "league")}</h2><div class="body">
       <p class="note">With 5 or more players, 2nd pays nothing and last pays double. With 3 or 4 players, 2nd pays the wager too. The winner receives the sum. ${league ? `At ${formatWager(league.wager)}: 6 players ${esc(describeSchedule(6, toCents(league.wager)))}. 3 players ${esc(describeSchedule(3, toCents(league.wager)))}.` : ""}</p>
-      ${seasons.map((season) => `<form class="row" data-season-form="${season.season}"><label>${season.season} <input class="field" name="wager" value="${esc(season.wager)}"></label><button class="btn" type="button" data-action="save-wager" data-season="${season.season}">Save</button></form>`).join("")}
+      ${seasons.map((season) => `<form class="row" data-season-form="${esc(season.season)}"><label>${esc(season.season)} <input class="field" name="wager" value="${esc(season.wager)}"></label><button class="btn" type="button" data-action="save-wager" data-season="${esc(season.season)}">Save</button></form>`).join("")}
     </div></section>
     <section class="panel"><h2>Players</h2><div class="body">
-      <ul class="plain">${players.map((player) => `<li><strong>${esc(player.name)}</strong> · ${player.archived === "1" ? "Archived" : "Active"} <button class="btn" type="button" data-action="archive" data-id="${player.player_id}">${player.archived === "1" ? "Reactivate" : "Archive"}</button></li>`).join("")}</ul>
+      <ul class="plain">${players.map((player) => `<li><strong>${esc(player.name)}</strong> · ${player.archived === "1" ? "Archived" : "Active"} <button class="btn" type="button" data-action="archive" data-id="${esc(player.player_id)}">${player.archived === "1" ? "Reactivate" : "Archive"}</button></li>`).join("")}</ul>
       <div class="row"><label>Add player <input class="field" id="new-player"></label><button class="btn gold" type="button" data-action="add-player">Add</button></div>
     </div></section>
     <p><button class="btn gold" type="button" data-action="new">Add a week</button></p>
@@ -234,7 +234,7 @@ function weekRowsHtml(rows) {
       <label>Place <select class="field" name="place-${index}">${choices.map((place) => `<option value="${place}" ${place === String(row.place) ? "selected" : ""}>${place}</option>`).join("")}</select></label>
       <label class="player-field">Player <select class="field" name="player-${index}">
         <option value="">—</option>
-        ${roster.map((player) => `<option value="${player.player_id}" ${player.player_id === row.playerId ? "selected" : ""}>${esc(player.name)}${player.archived === "1" ? " (archived)" : ""}</option>`).join("")}
+        ${roster.map((player) => `<option value="${esc(player.player_id)}" ${player.player_id === row.playerId ? "selected" : ""}>${esc(player.name)}${player.archived === "1" ? " (archived)" : ""}</option>`).join("")}
         <option value="__add__">Add another player</option>
       </select></label>
       <label>Score <input class="field" name="score-${index}" value="${esc(row.score)}" inputmode="decimal" autocomplete="off"></label>
@@ -517,10 +517,10 @@ function showFormError(form, text) {
 
 function contestList(contests) {
   const seasons = [...new Set(contests.map((contest) => contest.season))];
-  return seasons.map((season) => `<section class="panel"><h2>${season}</h2><ul class="body plain">${contests.filter((contest) => contest.season === season).map((contest) => `<li>
-    <strong>Week ${contest.week}</strong> <span>${esc(contest.date)}</span> <span>${esc(contest.notes)}</span>
-    <button class="btn" type="button" data-action="settled" data-id="${contest.contest_id}">${contest.settled === "1" ? "Settled" : "Unsettled"}</button>
-    <button class="btn" type="button" data-action="edit" data-id="${contest.contest_id}">Edit</button>
+  return seasons.map((season) => `<section class="panel"><h2>${esc(season)}</h2><ul class="body plain">${contests.filter((contest) => contest.season === season).map((contest) => `<li>
+    <strong>Week ${esc(contest.week)}</strong> <span>${esc(contest.date)}</span> <span>${esc(contest.notes)}</span>
+    <button class="btn" type="button" data-action="settled" data-id="${esc(contest.contest_id)}">${contest.settled === "1" ? "Settled" : "Unsettled"}</button>
+    <button class="btn" type="button" data-action="edit" data-id="${esc(contest.contest_id)}">Edit</button>
   </li>`).join("")}</ul></section>`).join("");
 }
 

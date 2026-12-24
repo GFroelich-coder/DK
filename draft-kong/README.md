@@ -18,6 +18,6 @@ The wager is $5. With 5 or more players, 2nd pays nothing, middle places pay $5,
 
 ## Admin
 
-`admin.html` is not linked from the public pages. Gregg pastes a fine-grained GitHub personal access token there (Contents read and write, this repository only). The token stays in `localStorage`. Saves commit the changed CSVs with the GitHub contents API. If GitHub has a newer copy, the page asks him to reload and try again.
+`admin.html` is not linked from the public pages. Gregg pastes a fine-grained GitHub personal access token there (Contents read and write, this repository only). The token stays in `sessionStorage` and is cleared when the browser closes. Owner, repository, and branch stay in `localStorage`. Saves commit the changed CSVs with the GitHub contents API. If GitHub has a newer copy, the page asks him to reload and try again.
 
 Create the token at GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens. Resource owner is the account that owns the DK repo. Repository access is only DK. Permission is Contents: Read and write.

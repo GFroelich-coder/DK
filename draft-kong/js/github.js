@@ -3,9 +3,17 @@ const OWNER = "dk_github_owner";
 const REPO = "dk_github_repo";
 const BRANCH = "dk_github_branch";
 
+function migrateGithubToken() {
+  const localToken = localStorage.getItem(TOKEN);
+  if (!localToken) return;
+  if (!sessionStorage.getItem(TOKEN)) sessionStorage.setItem(TOKEN, localToken);
+  localStorage.removeItem(TOKEN);
+}
+
 export function githubConfig() {
+  migrateGithubToken();
   return {
-    token: localStorage.getItem(TOKEN) || "",
+    token: sessionStorage.getItem(TOKEN) || "",
     owner: localStorage.getItem(OWNER) || "GFroelich-coder",
     repo: localStorage.getItem(REPO) || "DK",
     branch: localStorage.getItem(BRANCH) || "main",
@@ -13,13 +21,16 @@ export function githubConfig() {
 }
 
 export function saveGithubConfig({ token, owner, repo, branch }) {
-  if (token) localStorage.setItem(TOKEN, token.trim());
+  migrateGithubToken();
+  if (token) sessionStorage.setItem(TOKEN, token.trim());
+  localStorage.removeItem(TOKEN);
   localStorage.setItem(OWNER, (owner || "GFroelich-coder").trim());
   localStorage.setItem(REPO, (repo || "DK").trim());
   localStorage.setItem(BRANCH, (branch || "main").trim());
 }
 
 export function clearGithubToken() {
+  sessionStorage.removeItem(TOKEN);
   localStorage.removeItem(TOKEN);
 }
 
